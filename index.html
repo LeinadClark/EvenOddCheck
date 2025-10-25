@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Report: The Even/Odd Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif; /* Changed to Poppins for a slightly more modern feel */
+            color: #2D3748; /* Darker default text */
+            background: linear-gradient(-45deg, #FFD700, #FFC107, #1E90FF, #4682B4); /* Yellow-blue gradient */
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glass Morphism Base Style */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.15); /* Lighter white with more transparency */
+            backdrop-filter: blur(10px); /* Increased blur */
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Lighter border */
+            border-radius: 15px; /* Slightly more rounded */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+
+        /* Adjusting for specific elements */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.2); /* Slightly more opaque for header */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom scrollbar for a touch of elegance */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+    <!-- Header & Navigation --><header class="glass-header sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-white drop-shadow-md">Even/Odd <span class="text-yellow-300">Classifier</span></h1>
+            <div class="space-x-6 hidden md:block">
+                <a href="#interactive-demo" class="text-white text-lg hover:text-yellow-300 transition-colors duration-300">Live Demo</a>
+                <a href="#core-concepts" class="text-white text-lg hover:text-yellow-300 transition-colors duration-300">Core Concepts</a>
+                <a href="#real-world-demos" class="text-white text-lg hover:text-yellow-300 transition-colors duration-300">Real-World Demos</a>
+                <a href="#summary" class="text-white text-lg hover:text-yellow-300 transition-colors duration-300">Summary</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content --><main class="container mx-auto px-6 py-12">
+
+        <!-- Section 1: Interactive Demo (Hero) --><section id="interactive-demo" class="my-24 text-center">
+            <h2 class="text-5xl font-extrabold mb-6 text-white drop-shadow-lg">Try It Yourself: The Even/Odd Checker</h2>
+            <p class="text-xl text-white max-w-3xl mx-auto mb-12 drop-shadow-sm">
+                This application explores the "Even/Odd Checker," a simple program that's a fundamental building block in programming.
+                Enter any whole number below to see the logic in action!
+            </p>
+            
+            <div class="glass-morphism p-10 rounded-xl shadow-2xl max-w-xl mx-auto border-t-2 border-l-2 border-white/30">
+                <label for="numberInput" class="block text-xl font-medium text-white mb-4 drop-shadow-sm">Enter a whole number:</label>
+                <input type="number" id="numberInput" placeholder="e.g., 42" 
+                       class="w-full px-6 py-4 bg-white/30 border border-white/50 rounded-lg shadow-inner 
+                              focus:outline-none focus:ring-4 focus:ring-yellow-300 focus:border-yellow-500 
+                              text-3xl text-center text-white placeholder-white/70 transition-all duration-300"
+                       style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+                
+                <div id="result-container" class="mt-10 p-8 glass-morphism rounded-lg border-t-2 border-l-2 border-white/30 min-h-[160px] flex flex-col justify-center items-center">
+                    <span id="result-text" class="text-5xl font-extrabold text-white drop-shadow-lg transition-all duration-300">...</span>
+                    <span id="logic-text" class="text-xl text-white/80 mt-3 drop-shadow-sm transition-all duration-300">&nbsp;</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Core Concepts --><section id="core-concepts" class="my-32 pt-16">
+            <h2 class="text-4xl font-extrabold text-center mb-6 text-white drop-shadow-lg">Why Is This Simple Check So Important?</h2>
+            <p class="text-xl text-white max-w-4xl mx-auto text-center mb-16 drop-shadow-sm">
+                It's rarely used on its own, but it's one of the first programs you learn because it teaches these fundamental concepts.
+                These are the "building blocks" for all complex software.
+            </p>
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1 --><div class="glass-morphism p-8 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <div class="flex items-start mb-5">
+                        <span class="text-4xl font-bold mr-4 text-yellow-300 drop-shadow">1.</span>
+                        <h3 class="text-2xl font-bold text-white drop-shadow">Conditional Logic (If/Else)</h3>
+                    </div>
+                    <p class="text-white/80 leading-relaxed">
+                        This is the most basic example of "decision making" in code. It forces the program to answer a question:
+                        "If this condition is true, do task A. Otherwise, do task B." This is the foundation of all logical operations in software.
+                    </p>
+                </div>
+                <!-- Card 2 --><div class="glass-morphism p-8 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <div class="flex items-start mb-5">
+                        <span class="text-4xl font-bold mr-4 text-yellow-300 drop-shadow">2.</span>
+                        <h3 class="text-2xl font-bold text-white drop-shadow">User Input & Output</h3>
+                    </div>
+                    <p class="text-white/80 leading-relaxed">
+                        This concept teaches the program how to interact with a human. It learns to get information
+                        *from* a user (input) and display a result *to* them (output). Essential for any interactive application.
+                    </p>
+                </div>
+                <!-- Card 3 --><div class="glass-morphism p-8 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <div class="flex items-start mb-5">
+                        <span class="text-4xl font-bold mr-4 text-yellow-300 drop-shadow">3.</span>
+                        <h3 class="text-2xl font-bold text-white drop-shadow">Basic Arithmetic Operators</h3>
+                    </div>
+                    <p class="text-white/80 leading-relaxed">
+                        It introduces the Modulo Operator (%), which finds the remainder of a division. This single
+                        operator is crucial for solving thousands of complex problems, from data processing to graphics and algorithms.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Real-World Demos --><section id="real-world-demos" class="my-32 pt-16">
+            <h2 class="text-4xl font-extrabold text-center mb-6 text-white drop-shadow-lg">Real-World Demos</h2>
+            <p class="text-xl text-white max-w-4xl mx-auto text-center mb-16 drop-shadow-sm">
+                The same `number % 2` logic is used in everyday applications. Below are interactive demos that show
+                how this simple concept builds into useful features.
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Demo 1: Alternating Table Rows --><div class="glass-morphism p-10 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <h3 class="text-2xl font-bold mb-5 text-white drop-shadow">Demo: Alternating Row Colors</h3>
+                    <p class="text-white/80 mb-7 leading-relaxed">
+                        This is common in spreadsheets and data tables to make them easier to read. The code checks if the row index is even or odd.
+                        Click the button to apply the logic!
+                    </p>
+                    <button id="styleTableButton" class="w-full bg-blue-600 text-white text-lg px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-white/20 transition-all duration-300 mb-6">
+                        Toggle Styling
+                    </button>
+                    <div class="overflow-x-auto rounded-lg">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-blue-800/50 text-white">
+                                    <th class="text-left p-3">Item</th>
+                                    <th class="text-left p-3">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="demo-table">
+                                <tr class="border-b border-white/10"><td class="p-3 text-white">Row 0 (Index 0)</td><td class="p-3 text-white">Data A</td></tr>
+                                <tr class="border-b border-white/10"><td class="p-3 text-white">Row 1 (Index 1)</td><td class="p-3 text-white">Data B</td></tr>
+                                <tr class="border-b border-white/10"><td class="p-3 text-white">Row 2 (Index 2)</td><td class="p-3 text-white">Data C</td></tr>
+                                <tr class="border-b border-white/10"><td class="p-3 text-white">Row 3 (Index 3)</td><td class="p-3 text-white">Data D</td></tr>
+                                <tr class="border-b border-white/10"><td class="p-3 text-white">Row 4 (Index 4)</td><td class="p-3 text-white">Data E</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-sm text-white/70 mt-5 text-center drop-shadow-sm">Logic: `if (rowIndex % 2 == 0) { ... }`</p>
+                </div>
+
+                <!-- Demo 2: Game Turn Tracker --><div class="glass-morphism p-10 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <h3 class="text-2xl font-bold mb-5 text-white drop-shadow">Demo: 2-Player Game Turn</h3>
+                    <p class="text-white/80 mb-7 leading-relaxed">
+                        In a 2-player game, this logic determines whose turn it is. Click the button to advance the turn.
+                        Player 1 takes odd turns, Player 2 takes even turns.
+                    </p>
+                    <button id="nextTurnButton" class="w-full bg-yellow-500 text-gray-900 text-lg px-6 py-3 rounded-xl font-semibold hover:bg-yellow-600 focus:outline-none focus:ring-4 focus:ring-yellow-300 focus:ring-offset-2 focus:ring-offset-white/20 transition-all duration-300 mb-6">
+                        Next Turn
+                    </button>
+                    <div class="glass-morphism p-8 rounded-lg text-center border-t-2 border-l-2 border-white/30">
+                        <p class="text-xl text-white/90">Turn Number: <span id="turn-number" class="font-bold text-yellow-300 text-3xl drop-shadow">1</span></p>
+                        <p id="turn-player-text" class="text-4xl font-extrabold text-blue-300 mt-4 drop-shadow-lg transition-all duration-300">Player 1's Turn</p>
+                    </div>
+                    <p class="text-sm text-white/70 mt-5 text-center drop-shadow-sm">Logic: `if (turnNumber % 2 == 1) { ... }`</p>
+                </div>
+
+                <!-- Demo 3: FizzBuzz --><div class="glass-morphism p-10 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <h3 class="text-2xl font-bold mb-5 text-white drop-shadow">Demo: "FizzBuzz" Logic</h3>
+                    <p class="text-white/80 mb-7 leading-relaxed">
+                        This is a famous programming test. It uses the same Modulo logic, but with 3 and 5 instead of 2.
+                        It shows how the concept expands to solve other problems and is a common interview question.
+                    </p>
+                    <input type="number" id="fizzBuzzInput" placeholder="Enter a number" 
+                           class="w-full px-6 py-4 bg-white/30 border border-white/50 rounded-lg shadow-inner 
+                                  focus:outline-none focus:ring-4 focus:ring-yellow-300 focus:border-yellow-500 
+                                  text-3xl text-center text-white placeholder-white/70 transition-all duration-300"
+                           style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+                    <div class="glass-morphism p-8 rounded-lg text-center mt-6 border-t-2 border-l-2 border-white/30 min-h-[120px] flex items-center justify-center">
+                        <p id="fizzBuzzResult" class="text-4xl font-extrabold text-yellow-300 drop-shadow-lg">...</p>
+                    </div>
+                    <p class="text-sm text-white/70 mt-5 text-center drop-shadow-sm">Logic: `if (num % 3 == 0)` and `if (num % 5 == 0)`</p>
+                </div>
+
+                <!-- Static Cards for Complex Topics --><div class="glass-morphism p-10 rounded-xl shadow-lg border-t-2 border-l-2 border-white/30">
+                    <h3 class="text-2xl font-bold mb-5 text-white drop-shadow">Indirect Concept: Cryptography</h3>
+                    <p class="text-white/80 mb-8 leading-relaxed">
+                        The even/odd concept is used in "parity bits." This is a simple form of error-checking to see
+                        if data was sent correctly. It checks if the number of "1s" in a binary string is even or odd
+                        to validate the data's integrity, ensuring reliable data transmission.
+                    </p>
+                    <h3 class="text-2xl font-bold mb-5 text-white drop-shadow">Indirect Concept: Data Structures</h3>
+                    <p class="text-white/80 leading-relaxed">
+                        The Modulo operator (not just for even/odd) is the key to "hash tables," one of the fastest ways
+                        to store and find data. It uses `hash % array_size` to quickly determine where to place or
+                        find an item in memory, making data retrieval incredibly efficient.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Summary --><section id="summary" class="my-32 pt-16 text-center glass-morphism p-12 rounded-xl shadow-2xl border-t-2 border-l-2 border-white/30">
+            <h2 class="text-4xl font-extrabold mb-6 text-white drop-shadow-lg">Summary: A Simple Tool, A Powerful Idea</h2>
+            <div class="max-w-4xl mx-auto space-y-8 text-xl text-white drop-shadow-sm">
+                <p>
+                    The Even/Odd Checker is more than just a simple tool. For a learner, it's the "hello, world!" for
+                    programming logic. It's the very first step in teaching a computer how to make decisions based on data.
+                    Mastering this simple concept unlocks the door to understanding far more complex algorithms and systems.
+                </p>
+                <p class="font-bold text-yellow-300">
+                    For a professional, the core logic (the `if-else` statement and the `%` operator) is a fundamental
+                    "building block" used every single day to build complex applications, from data analysis and
+                    graphics to game engines and secure communication systems. Its versatility is truly remarkable.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="bg-gradient-to-t from-gray-900 to-gray-800 text-gray-300 text-center p-8 mt-16">
+        <p>&copy; 2025 Interactive Report. This application was generated based on a source document.</p>
+        <p class="text-sm mt-2">Designed with Glass Morphism and Animated Gradients for a Modern Look.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. Interactive Even/Odd Checker ---
+            const numberInput = document.getElementById('numberInput');
+            const resultText = document.getElementById('result-text');
+            const logicText = document.getElementById('logic-text');
+
+            numberInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (val === '') {
+                    resultText.textContent = '...';
+                    resultText.className = 'text-5xl font-extrabold text-white drop-shadow-lg transition-all duration-300';
+                    logicText.innerHTML = '&nbsp;';
+                    return;
+                }
+
+                const num = parseInt(val, 10);
+                if (isNaN(num)) {
+                    resultText.textContent = 'Invalid Input';
+                    resultText.className = 'text-5xl font-extrabold text-red-400 drop-shadow-lg transition-all duration-300';
+                    logicText.textContent = 'Please enter a whole number.';
+                    return;
+                }
+
+                const remainder = num % 2;
+                if (remainder === 0) {
+                    resultText.textContent = 'EVEN';
+                    resultText.className = 'text-5xl font-extrabold text-yellow-300 drop-shadow-lg transition-all duration-300';
+                } else {
+                    resultText.textContent = 'ODD';
+                    resultText.className = 'text-5xl font-extrabold text-blue-300 drop-shadow-lg transition-all duration-300';
+                }
+                logicText.textContent = `Logic: ${num} % 2 = ${Math.abs(remainder)}`;
+            });
+
+            // --- 2. Table Styler Demo ---
+            const styleButton = document.getElementById('styleTableButton');
+            const tableBody = document.getElementById('demo-table');
+            const tableRows = tableBody.getElementsByTagName('tr');
+            let isStyled = false;
+
+            styleButton.addEventListener('click', () => {
+                isStyled = !isStyled;
+                for (let i = 0; i < tableRows.length; i++) {
+                    tableRows[i].classList.remove('bg-white/10');
+                    if (isStyled && i % 2 === 0) {
+                        tableRows[i].classList.add('bg-white/10');
+                    }
+                }
+                styleButton.textContent = isStyled ? 'Remove Styling' : 'Apply Styling';
+            });
+
+            // --- 3. Game Turn Demo ---
+            const turnButton = document.getElementById('nextTurnButton');
+            const turnNumberText = document.getElementById('turn-number');
+            const turnPlayerText = document.getElementById('turn-player-text');
+            let currentTurn = 1;
+
+            turnButton.addEventListener('click', () => {
+                currentTurn++;
+                turnNumberText.textContent = currentTurn;
+                
+                if (currentTurn % 2 === 1) {
+                    turnPlayerText.textContent = "Player 1's Turn";
+                    turnPlayerText.className = "text-4xl font-extrabold text-blue-300 mt-4 drop-shadow-lg transition-all duration-300";
+                } else {
+                    turnPlayerText.textContent = "Player 2's Turn";
+                    turnPlayerText.className = "text-4xl font-extrabold text-yellow-300 mt-4 drop-shadow-lg transition-all duration-300";
+                }
+            });
+
+            // --- 4. FizzBuzz Demo ---
+            const fizzBuzzInput = document.getElementById('fizzBuzzInput');
+            const fizzBuzzResult = document.getElementById('fizzBuzzResult');
+
+            fizzBuzzInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (val === '') {
+                    fizzBuzzResult.textContent = '...';
+                    fizzBuzzResult.className = 'text-4xl font-extrabold text-yellow-300 drop-shadow-lg';
+                    return;
+                }
+                
+                const num = parseInt(val, 10);
+                if (isNaN(num)) {
+                    fizzBuzzResult.textContent = 'Invalid Input';
+                    fizzBuzzResult.className = 'text-4xl font-extrabold text-red-400 drop-shadow-lg';
+                    return;
+                }
+
+                if (num % 15 === 0) {
+                    fizzBuzzResult.textContent = 'FizzBuzz';
+                    fizzBuzzResult.className = 'text-4xl font-extrabold text-blue-300 drop-shadow-lg';
+                } else if (num % 3 === 0) {
+                    fizzBuzzResult.textContent = 'Fizz';
+                    fizzBuzzResult.className = 'text-4xl font-extrabold text-yellow-300 drop-shadow-lg';
+                } else if (num % 5 === 0) {
+                    fizzBuzzResult.textContent = 'Buzz';
+                    fizzBuzzResult.className = 'text-4xl font-extrabold text-blue-300 drop-shadow-lg';
+                } else {
+                    fizzBuzzResult.textContent = num;
+                    fizzBuzzResult.className = 'text-4xl font-extrabold text-white drop-shadow-lg';
+                }
+            });
+
+            // --- 5. Nav Scrolling ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        const offset = targetElement.getBoundingClientRect().top + window.scrollY - document.querySelector('header').offsetHeight; // Adjust for sticky header
+                        window.scrollTo({
+                            top: offset,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
